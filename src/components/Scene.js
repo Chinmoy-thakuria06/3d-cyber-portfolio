@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function CameraRig() {
   const cameraProxy = useRef({
-    x: 0, y: 5, z: 20,
+    x: 0, y: 15, z: 120,
     rx: 0, ry: 0, rz: 0
   });
 
@@ -31,26 +31,36 @@ function CameraRig() {
       }
     });
 
-    // Intro -> City (Section 2)
+    // Intro -> City Tour Start (Section 2)
     tl.to(cameraProxy.current, {
-      x: -10, y: 3, z: 5,
-      ry: -Math.PI / 4,
+      x: 0, y: 10, z: 80,
+      rx: -0.1, ry: 0,
       ease: "power1.inOut"
-    }, 0); // At 0 progress to 0.33
+    }, 0);
+
+    // Deep City Tour Flythrough (Navigating the street)
+    tl.to(cameraProxy.current, {
+      keyframes: [
+        { x: -5, y: 5, z: 50, ry: Math.PI / 16 },
+        { x: 5, y: 3, z: 30, ry: -Math.PI / 16 },
+        { x: 0, y: 2, z: 15, ry: 0 }
+      ],
+      ease: "power1.inOut"
+    }, 0.2); // Start early and stretch out for the long section
 
     // City -> Car (Section 3)
     tl.to(cameraProxy.current, {
       x: 0, y: 2, z: 8,
       rx: -0.1, ry: 0,
       ease: "power1.inOut"
-    }, 0.33);
+    }, 0.7);
 
     // Car -> Gadget (Section 4)
     tl.to(cameraProxy.current, {
       x: 5, y: 1.5, z: 3,
       ry: Math.PI / 6,
       ease: "power1.inOut"
-    }, 0.66);
+    }, 0.85);
 
     return () => {
       tl.kill();

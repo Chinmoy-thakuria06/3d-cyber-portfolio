@@ -81,7 +81,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="city" className="section">
+        <section id="city" className="section section-tour">
           <div className="section-content section-right">
             <h1>Neon <span className="text-glow-magenta">Streets</span></h1>
             <p>Navigate through procedural city blocks designed for optimal WebGL performance.</p>

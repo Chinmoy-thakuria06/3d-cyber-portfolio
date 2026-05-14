@@ -109,6 +109,10 @@ nav .links button:hover {
   flex-direction: column;
 }
 
+.section-tour {
+  min-height: 400vh;
+}
+
 .section-content {
   position: sticky;
   top: 0;
